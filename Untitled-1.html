@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 核心适配：禁止缩放、适配手机视口 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>绯影 - 手机端商城</title>
+    <style>
+        /* 全局样式重置，消除默认边距 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* 顶部导航栏：固定在顶部，适配手机 */
+        .top-nav {
+            background-color: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            padding: 12px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-title {
+            color: #fff;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* 分类标签栏：横向滚动，适配多标签 */
+        .category-tabs {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            background-color: #fff;
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            /* 隐藏滚动条，保留滚动功能 */
+            scrollbar-width: none;
+        }
+        .category-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-item {
+            padding: 8px 18px;
+            margin-right: 10px;
+            background-color: #f8f8f8;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .tab-item.active {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+
+        /* 商品专区通用样式：默认隐藏，激活后显示 */
+        .section {
+            padding: 15px;
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            padding-left: 6px;
+            border-left: 3px solid #e74c3c;
+        }
+
+        /* 商品列表：双列网格布局，适配手机屏幕 */
+        .goods-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        /* 商品卡片：圆角+阴影，提升手机端视觉效果 */
+        .goods-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        /* 商品图片：固定高度，保证统一显示 */
+        .goods-img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover; /* 图片自适应，不拉伸变形 */
+        }
+
+        /* 商品信息区 */
+        .goods-info {
+            padding: 10px;
+        }
+        .goods-name {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 5px;
+            /* 单行文字溢出省略 */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .goods-price {
+            font-size: 16px;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        /* 适配大屏手机（如iPhone 14+） */
+        @media (min-width: 428px) {
+            .goods-img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="top-nav">
+        <div class="nav-title">欢迎来到绯影·Fayn俱乐部</div>
+    </div>
+
+    <!-- 分类标签栏（点击切换专区） -->
+    <div class="category-tabs">
+        <a href="#mojin" class="tab-item active" onclick="showSection('mojin')">摸金专区</a>
+        <a href="#sidui" class="tab-item" onclick="showSection('sidui')">四队专区</a>
+        <a href="#guaiwu" class="tab-item" onclick="showSection('guaiwu')">怪物专区</a>
+        <a href="#yule" class="tab-item" onclick="showSection('yule')">娱乐专区</a>
+        <a href="#liwu" class="tab-item" onclick="showSection('liwu')">礼物专区</a>
+    </div>
+
+    <!-- 1. 摸金专区 -->
+    <div id="mojin" class="section active">
+        <h2 class="section-title">摸金专区</h2>
+        <div class="goods-list">
+            <!-- 商品1 -->
+            <div class="goods-card">
+                <img src="C:\Users\Administrator\Desktop\chaoziranshucai\gucheng.png" class="goods-img" alt="摸金符">
+                <div class="goods-info">
+                    <div class="goods-name">古城极限</div>
+                    <div class="goods-price">1.5¥/局  10¥/时</div>
+                </div>
+            </div>
+            <!-- 商品2 -->
+            <div class="goods-card">
+                <img src="C:\Users\Administrator\Desktop\chaoziranshucai\kunlunemeng.png" class="goods-img" alt="洛阳铲">
+                <div class="goods-info">
+                    <div class="goods-name">昆仑噩梦</div>
+                    <div class="goods-price">2¥/局  15¥/时</div>
+                </div>
+            </div>
+             <div class="goods-card">
+                <img src="C:\Users\Administrator\Desktop\chaoziranshucai\qinglinglianyu.png" class="goods-img" alt="洛阳铲">
+                <div class="goods-info">
+                    <div class="goods-name">秦岭炼狱</div>
+                    <div class="goods-price">4¥/局  25¥/时</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 四队专区 -->
+    <div id="sidui" class="section">
+        <h2 class="section-title">四队专区</h2>
+        <div class="goods-list">
+            <!-- 商品1 -->
+            <div class="goods-card">
+                <img src="C:\Users\Administrator\Desktop\chaoziranshucai\gushushuangdui.png" class="goods-img" alt="队徽">
+                <div class="goods-info">
+                    <div class="goods-name">古署双队</div>
+                    <div class="goods-price">999999¥</div>
+                </div>
+            </div>
+            <!-- 商品2 -->
+            <div class="goods-card">
+                <img src="C:\Users\Administrator\Desktop\chaoziranshucai\gushusidui.png" class="goods-img" alt="队服">
+                <div class="goods-info">
+                    <div class="goods-name">古署四队</div>
+                    <div class="goods-price">¥999999</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 3. 怪物专区 -->
+    <div id="guaiwu" class="section">
+        <h2 class="section-title">怪物专区</h2>
+        <div class="goods-list">
+            <!-- 商品1 -->
+            
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 娱乐专区 -->
+    <div id="yule" class="section">
+        <h2 class="section-title">娱乐专区</h2>
+        <div class="goods-list">
+            <!-- 商品1 -->
+            
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. 礼物专区 -->
+    <div id="liwu" class="section">
+        <h2 class="section-title">礼物专区</h2>
+        <div class="goods-list">
+            <!-- 商品1 -->
+           
+            </div>
+        </div>
+    </div>
+
+    <!-- 切换专区的JS逻辑 -->
+    <script>
+        // 切换专区函数
+        function showSection(sectionId) {
+            // 1. 隐藏所有专区
+            const allSections = document.querySelectorAll('.section');
+            allSections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 2. 取消所有标签的激活状态
+            const allTabs = document.querySelectorAll('.tab-item');
+            allTabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // 3. 显示目标专区 + 激活对应标签
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
